@@ -238,15 +238,15 @@ readonly class DepartureBoard {
         foreach ($this->calls as $service_call) {
             $to_be_removed = [];
             foreach ($this->getSubsequentOrPrecedingCalls($service_call) as $subsequent_call) {
-                $timingPoint = $subsequent_call->timingPoint;
-                $intermediate_location = $timingPoint->location;
+                $timing_point = $subsequent_call->timingPoint;
+                $intermediate_location = $timing_point->location;
                 foreach ($this->getPortions($subsequent_call->service) as $portion) {
                     $removing = $to_be_removed[$portion->uid] ?? [];
                     $destinations = array_filter($destinations, static fn(Location $location) => !in_array($location->getCrsOrTiplocCode(), $removing));
                     $destination_crses = array_map(fn(Location $location) => $location->getCrsOrTiplocCode(), $destinations);
                     if (
                         in_array($intermediate_location->getCrsOrTiplocCode(), $destination_crses)
-                        && in_array($portion->getPortionDestination()->location->getCrsOrTiplocCode(), $destination_crses)
+                        && in_array(($this->timeType->isArrival() ? $portion->getPortionOrigin() : $portion->getPortionDestination())->location->getCrsOrTiplocCode(), $destination_crses)
                     ) {
                         $to_be_removed[$portion->uid][] = $intermediate_location->getCrsOrTiplocCode();
                     }

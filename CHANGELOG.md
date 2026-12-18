@@ -1,3 +1,6 @@
+## [2.4.2] - 2026-12-18
+* Fix origin detection on arrival boards
+
 ## [2.4.1] - 2026-11-24
 * Fix location alias handling
 
